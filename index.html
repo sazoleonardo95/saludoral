@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clínica Dental Salud Oral - Implantes dentales, estética avanzada y odontología digital en Linares. Dr. Julián Chamorro. Agenda tu hora.">
+    <title>Salud Oral | Clínica Dental en Linares - Implantes y Estética Dental</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --azul-profundo: #0A1628;
+            --azul-medio: #1E3A5F;
+            --azul-claro: #2B6CB0;
+            --verde-menta: #10B981;
+            --verde-claro: #34D399;
+            --dorado: #F59E0B;
+            --dorado-claro: #FCD34D;
+            --blanco: #FFFFFF;
+            --gris-50: #F9FAFB;
+            --gris-100: #F3F4F6;
+            --gris-200: #E5E7EB;
+            --gris-600: #4B5563;
+            --gris-800: #1F2937;
+            --sombra: 0 10px 40px rgba(16, 185, 129, 0.15);
+            --sombra-hover: 0 20px 60px rgba(16, 185, 129, 0.25);
+            --sombra-dorada: 0 10px 30px rgba(245, 158, 11, 0.3);
+            --transicion: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--gris-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--blanco);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* PRELOADER */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--azul-profundo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--blanco);
+            margin-bottom: 30px;
+        }
+
+        .preloader-logo span {
+            color: var(--verde-menta);
+        }
+
+        .preloader-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 auto;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .preloader-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--verde-menta);
+            border-radius: 3px;
+            animation: loading 2s ease forwards;
+        }
+
+        @keyframes loading {
+            to { width: 100%; }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transicion);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 14px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--verde-menta);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--blanco);
+            transition: var(--transicion);
+        }
+
+        .nav-logo:hover .nav-logo-icon {
+            background: var(--verde-claro);
+            transform: rotateY(180deg);
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--blanco);
+            transition: var(--transicion);
+        }
+
+        .navbar.scrolled .nav-logo-text {
+            color: var(--azul-profundo);
+        }
+
+        .nav-logo-text span {
+            color: var(--verde-menta);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transicion);
+            position: relative;
+        }
+
+        .navbar.scrolled .nav-menu a {
+            color: var(--gris-800);
+        }
+
+        .nav-menu a:hover {
+            color: var(--verde-menta);
+        }
+
+        .nav-cta {
+            background: var(--verde-menta) !important;
+            color: var(--blanco) !important;
+            padding: 12px 28px !important;
+            border-radius: 50px !important;
+            font-weight: 600 !important;
+            transition: var(--transicion);
+            box-shadow: var(--sombra);
+        }
+
+        .nav-cta:hover {
+            background: var(--verde-claro) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .nav-toggle span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--blanco);
+            border-radius: 3px;
+            transition: var(--transicion);
+        }
+
+        .navbar.scrolled .nav-toggle span {
+            background: var(--azul-profundo);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.95) 0%, rgba(30, 58, 95, 0.85) 50%, rgba(16, 185, 129, 0.4) 100%);
+            z-index: 2;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--verde-menta);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        .particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 60%; left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { top: 30%; left: 70%; animation-delay: 4s; }
+        .particle:nth-child(4) { top: 80%; left: 80%; animation-delay: 6s; }
+        .particle:nth-child(5) { top: 50%; left: 50%; animation-delay: 8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            25% { transform: translateY(-100px) translateX(50px); opacity: 0.6; }
+            50% { transform: translateY(-50px) translateX(-50px); opacity: 0.3; }
+            75% { transform: translateY(-150px) translateX(30px); opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 4;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 120px 24px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            color: var(--blanco);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--verde-claro);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .hero-badge i {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5.5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-title span {
+            color: var(--verde-menta);
+            position: relative;
+        }
+
+        .hero-title span::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--verde-menta);
+            opacity: 0.3;
+            border-radius: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 40px;
+            max-width: 520px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transicion);
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--verde-menta);
+            color: var(--blanco);
+            box-shadow: var(--sombra);
+        }
+
+        .btn-primary:hover {
+            background: var(--verde-claro);
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--blanco);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--verde-menta);
+            color: var(--verde-menta);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 36px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 14px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: var(--transicion);
+        }
+
+        .stat-item:hover {
+            background: rgba(16, 185, 129, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--verde-menta);
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* TRUST BAR */
+        .trust-bar {
+            background: var(--blanco);
+            padding: 40px 0;
+            border-bottom: 1px solid var(--gris-200);
+        }
+
+        .trust-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trust-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gris-50);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-menta);
+            font-size: 1.2rem;
+        }
+
+        .trust-text strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--azul-profundo);
+        }
+
+        .trust-text span {
+            font-size: 0.8rem;
+            color: var(--gris-600);
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 120px 0;
+            background: var(--gris-50);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            background: var(--verde-menta);
+            color: var(--blanco);
+            padding: 24px 32px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--sombra);
+        }
+
+        .about-badge-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .about-badge-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .about-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--verde-menta);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .about-label::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--verde-menta);
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--azul-profundo);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .about-text h2 span {
+            color: var(--verde-menta);
+        }
+
+        .about-text p {
+            color: var(--gris-600);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--blanco);
+            border-radius: 12px;
+            border: 1px solid var(--gris-200);
+            transition: var(--transicion);
+        }
+
+        .about-feature:hover {
+            border-color: var(--verde-menta);
+            transform: translateX(5px);
+            box-shadow: var(--sombra);
+        }
+
+        .about-feature i {
+            color: var(--verde-menta);
+            font-size: 1.1rem;
+        }
+
+        .about-feature span {
+            font-weight: 600;
+            color: var(--azul-profundo);
+            font-size: 0.9rem;
+        }
+
+        /* SERVICIOS */
+        .servicios {
+            padding: 120px 0;
+            background: var(--blanco);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--verde-menta);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--verde-menta);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--azul-profundo);
+            margin-bottom: 16px;
+        }
+
+        .section-title span {
+            color: var(--verde-menta);
+        }
+
+        .section-subtitle {
+            color: var(--gris-600);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .servicio-card {
+            background: var(--blanco);
+            border-radius: 16px;
+            padding: 36px 28px;
+            border: 1px solid var(--gris-200);
+            transition: var(--transicion);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .servicio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--verde-menta);
+            transform: scaleX(0);
+            transition: var(--transicion);
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-hover);
+            border-color: transparent;
+        }
+
+        .servicio-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .servicio-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(52, 211, 153, 0.08) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            color: var(--verde-menta);
+            transition: var(--transicion);
+        }
+
+        .servicio-card:hover .servicio-icon {
+            background: var(--verde-menta);
+            color: var(--blanco);
+            transform: scale(1.1);
+        }
+
+        .servicio-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--azul-profundo);
+            margin-bottom: 10px;
+        }
+
+        .servicio-card p {
+            color: var(--gris-600);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* TECNOLOGIA */
+        .tecnologia {
+            padding: 120px 0;
+            background: var(--azul-profundo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tecnologia::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+        }
+
+        .tecnologia .section-title {
+            color: var(--blanco);
+        }
+
+        .tecnologia .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .tecnologia-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tecnologia-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .tecnologia-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tecnologia-features {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tecnologia-feature {
+            display: flex;
+            gap: 16px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transicion);
+        }
+
+        .tecnologia-feature:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateX(10px);
+        }
+
+        .tecnologia-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--verde-menta);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .tecnologia-feature h4 {
+            color: var(--blanco);
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .tecnologia-feature p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* TESTIMONIOS */
+        .testimonios {
+            padding: 120px 0;
+            background: var(--gris-50);
+        }
+
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .testimonio-card {
+            background: var(--blanco);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--gris-200);
+            transition: var(--transicion);
+        }
+
+        .testimonio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra);
+            border-color: var(--verde-menta);
+        }
+
+        .testimonio-stars {
+            color: var(--dorado);
+            margin-bottom: 16px;
+        }
+
+        .testimonio-text {
+            color: var(--gris-600);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonio-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonio-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--verde-menta);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .testimonio-info strong {
+            display: block;
+            color: var(--azul-profundo);
+            font-size: 0.95rem;
+        }
+
+        .testimonio-info span {
+            color: var(--gris-600);
+            font-size: 0.8rem;
+        }
+
+        /* CONTACTO */
+        .contacto {
+            padding: 120px 0;
+            background: var(--blanco);
+        }
+
+        .contacto-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contacto-info .section-label {
+            justify-content: flex-start;
+        }
+
+        .contacto-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--azul-profundo);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .contacto-info h2 span {
+            color: var(--verde-menta);
+        }
+
+        .contacto-info > p {
+            color: var(--gris-600);
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .contacto-items {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contacto-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            background: var(--gris-50);
+            border-radius: 14px;
+            border: 1px solid var(--gris-200);
+            transition: var(--transicion);
+        }
+
+        .contacto-item:hover {
+            border-color: var(--verde-menta);
+            transform: translateX(8px);
+            box-shadow: var(--sombra);
+        }
+
+        .contacto-item-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--verde-menta);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contacto-item-text strong {
+            display: block;
+            color: var(--azul-profundo);
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .contacto-item-text span {
+            color: var(--gris-600);
+            font-size: 0.85rem;
+        }
+
+        .contacto-form {
+            background: var(--azul-profundo);
+            border-radius: 20px;
+            padding: 48px;
+        }
+
+        .contacto-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--blanco);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--verde-menta);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: var(--blanco);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transicion);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-menta);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--verde-menta);
+            color: var(--blanco);
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .form-submit:hover {
+            background: var(--verde-claro);
+            transform: translateY(-2px);
+            box-shadow: var(--sombra);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--azul-profundo);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 16px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            transition: var(--transicion);
+        }
+
+        .footer-social a:hover {
+            background: var(--verde-menta);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            color: var(--blanco);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: var(--transicion);
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--verde-menta);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+        }
+
+        /* WHATSAPP FLOTANTE */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            transition: var(--transicion);
+            z-index: 999;
+            animation: whatsapp-pulse 2s infinite;
+        }
+
+        @keyframes whatsapp-pulse {
+            0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4), 0 0 0 12px rgba(37, 211, 102, 0.1); }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.6);
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 40px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                max-width: 450px;
+                margin: 0 auto;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .about-badge {
+                right: 20px;
+            }
+
+            .tecnologia-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contacto-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--azul-profundo);
+                flex-direction: column;
+                padding: 80px 30px 30px;
+                transition: var(--transicion);
+                gap: 20px;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .trust-content {
+                gap: 30px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .contacto-form {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .about-text h2,
+            .contacto-info h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">Salud <span>Oral</span></div>
+            <div class="preloader-bar"></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <div class="nav-logo-text">Salud <span>Oral</span></div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#tecnologia">Tecnología</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="https://wa.me/56994001421" class="nav-cta">Agendar Hora</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Clínica Dental Moderna">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    Tu sonrisa en manos expertas
+                </div>
+                <h1 class="hero-title">
+                    Implantes dentales,<br><span>estética avanzada</span><br>y odontología digital
+                </h1>
+                <p class="hero-subtitle">
+                    En Salud Oral combinamos tecnología de vanguardia con experiencia clínica para ofrecerte resultados duraderos. Atención moderna, cercana y enfocada en tu sonrisa.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/56994001421?text=Hola,%20quiero%20agendar%20una%20evaluación" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> Agenda tu Evaluación
+                    </a>
+                    <a href="#servicios" class="btn btn-outline">
+                        <i class="fas fa-tooth"></i> Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="10">0</span>
+                            <span class="stat-label">Años de Experiencia</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="1000">0</span>
+                            <span class="stat-label">Pacientes Felices</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="6">0</span>
+                            <span class="stat-label">Especialidades</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="98">0</span>
+                            <span class="stat-label">% Satisfacción</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-content">
+                <div class="trust-item">
+                    <div class="trust-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="trust-text">
+                        <strong>Certificado</strong>
+                        <span>Profesional colegiado</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon"><i class="fas fa-microscope"></i></div>
+                    <div class="trust-text">
+                        <strong>CEREC 3D</strong>
+                        <span>Odontología digital</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="trust-text">
+                        <strong>Garantía</strong>
+                        <span>En todos los tratamientos</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon"><i class="fas fa-clock"></i></div>
+                    <div class="trust-text">
+                        <strong>Urgencias</strong>
+                        <span>Atención rápida</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOSOTROS -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-visual reveal">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Julián Chamorro - Clínica Dental Salud Oral">
+                    </div>
+                    <div class="about-badge">
+                        <div class="about-badge-number">10+</div>
+                        <div class="about-badge-text">Años de<br>Experiencia</div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <div class="about-label">Sobre Nosotros</div>
+                    <h2>Tu sonrisa en manos <span>expertas</span></h2>
+                    <p>En Clínica Dental Salud Oral creemos que cada paciente merece una atención personalizada y de calidad. Nuestro enfoque combina tecnología avanzada con un trato cercano y humano.</p>
+                    <p>Bajo la dirección del <strong>Dr. Julián Chamorro Lenis</strong>, especialista en implantología, cirugía oral y rehabilitación estética, ofrecemos soluciones modernas y efectivas para transformar tu sonrisa.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Atención Personalizada</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Tecnología CEREC 3D</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Resultados Duraderos</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Precios Accesibles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="servicios" id="servicios">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Nuestros Servicios</div>
+                <h2 class="section-title">Tratamientos <span>Especializados</span></h2>
+                <p class="section-subtitle">Ofrecemos soluciones completas para tu salud bucal con tecnología de vanguardia.</p>
+            </div>
+            <div class="servicios-grid">
+                <div class="servicio-card reveal">
+                    <div class="servicio-icon"><i class="fas fa-tooth"></i></div>
+                    <h3>Implantes Dentales</h3>
+                    <p>Recupera dientes perdidos con soluciones modernas y seguras. Implantes de titanio de alta calidad.</p>
+                </div>
+                <div class="servicio-card reveal">
+                    <div class="servicio-icon"><i class="fas fa-smile"></i></div>
+                    <h3>Diseño de Sonrisa</h3>
+                    <p>Transforma tu sonrisa con armonía y estética natural. Planificación digital personalizada.</p>
+                </div>
+                <div class="servicio-card reveal">
+                    <div class="servicio-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Carillas Dentales</h3>
+                    <p>Sonrisa blanca, alineada y elegante. Carillas de porcelana o composite de alta estética.</p>
+                </div>
+                <div class="servicio-card reveal">
+                    <div class="servicio-icon"><i class="fas fa-teeth-open"></i></div>
+                    <h3>Ortodoncia</h3>
+                    <p>Corrección dental moderna para todas las edades. Brackets estéticos y alineadores transparentes.</p>
+                </div>
+                <div class="servicio-card reveal">
+                    <div class="servicio-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>CEREC 3D</h3>
+                    <p>Odontología digital precisa y cómoda. Restauraciones en una sola visita con tecnología CAD/CAM.</p>
+                </div>
+                <div class="servicio-card reveal">
+                    <div class="servicio-icon"><i class="fas fa-ambulance"></i></div>
+                    <h3>Urgencias Dentales</h3>
+                    <p>Atención rápida y profesional para emergencias dentales. Dolor, fracturas o infecciones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECNOLOGIA -->
+    <section class="tecnologia" id="tecnologia">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Tecnología de Vanguardia</div>
+                <h2 class="section-title">Odontología <span>Digital</span> CEREC 3D</h2>
+                <p class="section-subtitle">Tecnología que transforma tu experiencia dental.</p>
+            </div>
+            <div class="tecnologia-content">
+                <div class="tecnologia-image reveal">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tecnología CEREC 3D">
+                </div>
+                <div class="tecnologia-features reveal">
+                    <div class="tecnologia-feature">
+                        <div class="tecnologia-feature-icon"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h4>Restauraciones en 1 Visita</h4>
+                            <p>Coronas, carillas e incrustaciones diseñadas y colocadas en una sola sesión.</p>
+                        </div>
+                    </div>
+                    <div class="tecnologia-feature">
+                        <div class="tecnologia-feature-icon"><i class="fas fa-bullseye"></i></div>
+                        <div>
+                            <h4>Precisión Digital</h4>
+                            <p>Escaneo 3D intraoral sin moldes incómodos. Ajuste perfecto garantizado.</p>
+                        </div>
+                    </div>
+                    <div class="tecnologia-feature">
+                        <div class="tecnologia-feature-icon"><i class="fas fa-palette"></i></div>
+                        <div>
+                            <h4>Estética Natural</h4>
+                            <p>Materiales de porcelana de alta calidad que imitan la translucidez natural del diente.</p>
+                        </div>
+                    </div>
+                    <div class="tecnologia-feature">
+                        <div class="tecnologia-feature-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Ahorra Tiempo</h4>
+                            <p>Sin visitas múltiples ni provisionales. Tu tratamiento completo en pocas horas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonios" id="testimonios">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Testimonios</div>
+                <h2 class="section-title">Lo que dicen nuestros <span>pacientes</span></h2>
+                <p class="section-subtitle">La satisfacción de nuestros pacientes es nuestra mejor carta de presentación.</p>
+            </div>
+            <div class="testimonios-grid">
+                <div class="testimonio-card reveal">
+                    <div class="testimonio-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonio-text">"Excelente atención del Dr. Chamorro. Me hizo los implantes y quedó perfecto. Muy profesional y cercano. Totalmente recomendado."</p>
+                    <div class="testimonio-author">
+                        <div class="testimonio-avatar">MR</div>
+                        <div class="testimonio-info">
+                            <strong>María Rodríguez</strong>
+                            <span>Paciente de Implantes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonio-card reveal">
+                    <div class="testimonio-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonio-text">"Me hice el diseño de sonrisa con carillas y el resultado superó mis expectativas. La tecnología CEREC es increíble, todo en una visita."</p>
+                    <div class="testimonio-author">
+                        <div class="testimonio-avatar">CP</div>
+                        <div class="testimonio-info">
+                            <strong>Carlos Pérez</strong>
+                            <span>Paciente de Carillas</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonio-card reveal">
+                    <div class="testimonio-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonio-text">"Tenía mucho miedo al dentista pero el Dr. Julián me hizo sentir muy cómoda. Me hice la ortodoncia y ahora tengo la sonrisa que siempre soñé."</p>
+                    <div class="testimonio-author">
+                        <div class="testimonio-avatar">AS</div>
+                        <div class="testimonio-info">
+                            <strong>Ana Silva</strong>
+                            <span>Paciente de Ortodoncia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <div class="contacto-content">
+                <div class="contacto-info reveal">
+                    <div class="section-label">Contacto</div>
+                    <h2>Agenda tu <span>evaluación</span></h2>
+                    <p>Estamos en el corazón de Linares. Contáctanos por el medio que prefieras y agenda tu hora de evaluación.</p>
+                    <div class="contacto-items">
+                        <div class="contacto-item">
+                            <div class="contacto-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contacto-item-text">
+                                <strong>Dirección</strong>
+                                <span>O'Higgins 444-2, Linares</span>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <div class="contacto-item-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contacto-item-text">
+                                <strong>Teléfono</strong>
+                                <span>73 2210798</span>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <div class="contacto-item-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div class="contacto-item-text">
+                                <strong>WhatsApp</strong>
+                                <span>+56 9 9400 1421</span>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <div class="contacto-item-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contacto-item-text">
+                                <strong>Email</strong>
+                                <span>contacto@clinicasaludoral.cl</span>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <div class="contacto-item-icon"><i class="fas fa-clock"></i></div>
+                            <div class="contacto-item-text">
+                                <strong>Horario</strong>
+                                <span>Lun - Vie: 9:00 - 19:00 | Sáb: 9:00 - 14:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contacto-form reveal">
+                    <h3>Envíanos un mensaje</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" placeholder="+56 9 XXXX XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="servicio">Servicio de interés</label>
+                            <select id="servicio" required>
+                                <option value="">Selecciona un servicio</option>
+                                <option value="implantes">Implantes Dentales</option>
+                                <option value="diseno">Diseño de Sonrisa</option>
+                                <option value="carillas">Carillas Dentales</option>
+                                <option value="ortodoncia">Ortodoncia</option>
+                                <option value="cerec">CEREC 3D</option>
+                                <option value="urgencia">Urgencia Dental</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <div class="nav-logo-icon">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <div class="nav-logo-text" style="color: white;">Salud <span>Oral</span></div>
+                    </a>
+                    <p>Clínica Dental especializada en implantes, estética dental y odontología digital. Tu sonrisa en manos expertas.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/56994001421"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#servicios">Implantes</a></li>
+                        <li><a href="#servicios">Diseño de Sonrisa</a></li>
+                        <li><a href="#servicios">Carillas</a></li>
+                        <li><a href="#servicios">Ortodoncia</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Clínica</h4>
+                    <ul>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#tecnologia">Tecnología</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="tel:+56994001421">+56 9 9400 1421</a></li>
+                        <li><a href="mailto:contacto@clinicasaludoral.cl">contacto@clinicasaludoral.cl</a></li>
+                        <li><a href="#">O'Higgins 444-2, Linares</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Clínica Dental Salud Oral. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/56994001421?text=Hola,%20quiero%20agendar%20una%20evaluación" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.preloader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Counter animation
+        const counters = document.querySelectorAll('.stat-number');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+
+                    const updateCounter = () => {
+                        current += step;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current).toLocaleString();
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target.toLocaleString();
+                        }
+                    };
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const servicio = document.getElementById('servicio').value;
+            const mensaje = document.getElementById('mensaje').value;
+
+            const whatsappMsg = `Hola, soy ${nombre}. Me interesa el servicio de ${servicio}. Mi teléfono es ${telefono}. ${mensaje}`;
+            const whatsappUrl = `https://wa.me/56994001421?text=${encodeURIComponent(whatsappMsg)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
